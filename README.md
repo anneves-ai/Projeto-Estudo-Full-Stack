@@ -15,8 +15,8 @@ Criar um sistema de agendamento para quadras esportivas permitindo  cadastrar jo
 - Visualização da agenda;
 - Edição e exclusão de reservas;
 - Landing page;
-- Filtros de consulta (Opicional);
-- Autenticação, (Opicional).
+- Filtros de consulta (Opcional);
+- Autenticação, (Opcional).
 
 ## Tecnologias planejadas
 
