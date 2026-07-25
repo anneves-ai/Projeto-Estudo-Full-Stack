@@ -1,13 +1,41 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
-// Get a free hosted Postgres database in seconds: `npx create-db`
-
 generator client {
-  provider = "prisma-client"
-  output   = "../src/generated/prisma"
+  provider = "prisma-client-js"
 }
 
 datasource db {
   provider = "postgresql"
+}
+
+model jogadores {
+  id       String     @id
+  nome     String
+  email    String     @unique
+  telefone String
+  reservas reservas[]
+}
+
+model quadras {
+  id          String     @id
+  nome        String
+  modalidade  String
+  localizacao String
+  reservas    reservas[]
+}
+
+model reservas {
+  id             String    @id
+  jogador_id     String
+  quadra_id      String
+  data           DateTime  @db.Date
+  horario_inicio DateTime  @db.Time(6)
+  horario_fim    DateTime  @db.Time(6)
+  jogadores      jogadores @relation(fields: [jogador_id], references: [id])
+  quadras        quadras   @relation(fields: [quadra_id], references: [id])
+}
+
+model usuarios {
+  id     String @id
+  nome   String
+  email  String @unique
+  senha  String
 }
