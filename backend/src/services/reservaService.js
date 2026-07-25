@@ -1,5 +1,13 @@
+require('dotenv').config();
+
 const { PrismaClient } = require('@prisma/client');
-const prisma = new PrismaClient();
+const { PrismaPg } = require('@prisma/adapter-pg');
+const { Pool } = require('pg');
+
+const pool = new Pool({ connectionString: process.env.DATABASE_URL });
+const adapter = new PrismaPg(pool);
+
+const prisma = new PrismaClient({ adapter });
 
 const criarReserva = async (dadosReserva) => {
     const { jogador_id, quadra_id, data, horario_inicio, horario_fim } = dadosReserva;
@@ -9,7 +17,7 @@ const criarReserva = async (dadosReserva) => {
 
     const reservaExistente = await prisma.reserva.findFirst({
         where: {
-            quadra_id: Number(quadra_id),
+            quadra_id: quadra_id,
             data: dataBusca,
             horario_inicio: {
                 lt: fimBusca
@@ -26,8 +34,8 @@ const criarReserva = async (dadosReserva) => {
 
     const novaReserva = await prisma.reserva.create({
         data: {
-            jogador_id: Number(jogador_id),
-            quadra_id: Number(quadra_id),
+            jogador_id: jogador_id,
+            quadra_id: quadra_id,
             data: dataBusca,
             horario_inicio: inicioBusca,
             horario_fim: fimBusca
@@ -48,14 +56,14 @@ const listarReservas = async () => {
 
 const atualizarReserva = async (id, dadosReserva) => {
     return await prisma.reserva.update({
-        where: { id: Number(id) },
+        where: { id: id },
         data: dadosReserva
     });
 };
 
 const deletarReserva = async (id) => {
     return await prisma.reserva.delete({
-        where: { id: Number(id) }
+        where: { id: id }
     });
 };
 
